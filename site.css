@@ -139,9 +139,9 @@ picture { position: relative; transform-origin: bottom; }
 .right { right: -8%; top: 20%; rotate: 24deg; }
 .pile {
   position: relative;
-  height: min(14vw, 12rem);
-  margin: -1rem 0 .9rem;
-  overflow: clip;
+  height: 15vw;
+  margin: 1vw 0 .9rem;
+  clip-path: inset(-100% 0 0);
   pointer-events: none;
 }
 .pile img {
