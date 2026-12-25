@@ -141,10 +141,12 @@ picture { position: relative; transform-origin: bottom; }
   display: grid;
   grid-template-columns: 100%;
   width: 100%;
-  margin-top: 1vw;
-  padding: 0;
+  /* Keep the rotated tips above the pile visible without moving its baseline. */
+  --headroom: max(6vw, 5rem);
+  margin-top: calc(1vw - var(--headroom));
+  padding: var(--headroom) 0 0;
   border: 0;
-  clip-path: inset(-100% 0 0);
+  overflow: clip;
 }
 .pile {
   align-self: end;
@@ -162,7 +164,6 @@ picture { position: relative; transform-origin: bottom; }
   top: var(--y);
   transform: translate(-50%, -50%) rotate(var(--angle));
 }
-.home { overflow-x: clip; }
 .contact {
   grid-area: 1 / 1;
   position: relative;
